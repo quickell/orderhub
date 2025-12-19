@@ -10,6 +10,7 @@ const getClasses = createUseStyles((theme) => ({
     height: '100%',
     userSelect: 'none',
     width: '100%',
+    transition: 'background 0.2s ease-out',
   },
   hovered: {
     '&:hover': {
@@ -22,6 +23,9 @@ const getClasses = createUseStyles((theme) => ({
     },
   },
   selected: {
+    '&:hover': {
+      background: theme.hover.selected.background,
+    },
     background: theme.hover.selected.background,
   },
 }));

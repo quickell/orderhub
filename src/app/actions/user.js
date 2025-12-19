@@ -15,7 +15,7 @@ import {
 
 const MOCK_USER_AUTH = {
   login: 'admin',
-  password: '21232f297a57a5a743894a0e4a801fc3' // admin
+  password: '21232f297a57a5a743894a0e4a801fc3' // password admin nothing to see here :)))
 };
 
 const MOCK_USER_AUTH_RESPONSE = {
@@ -75,7 +75,9 @@ const requestSignOut = () => ({
 
 const getUser = () => {
   const {
-    USERS_SERVICE,
+    Services: {
+      USERS_SERVICE,
+    },
   } = config;
   return axios.get(`${USERS_SERVICE}/user/get`);
 };
@@ -86,7 +88,9 @@ const signIn = ({
   password,
 }) => {
   const {
-    USERS_SERVICE,
+    Services: {
+      USERS_SERVICE,
+    },
   } = config;
   return axios.post(
     `${USERS_SERVICE}/user/signIn`,
@@ -106,7 +110,9 @@ const signUp = ({
   password,
 }) => {
   const {
-    USERS_SERVICE,
+    Services: {
+      USERS_SERVICE,
+    },
   } = config;
   return axios.post(
     `${USERS_SERVICE}/user/signUp`,
@@ -183,6 +189,7 @@ const fetchUser = () => (dispatch) => {
   }
   dispatch(requestUser());
   return getUser()
+    // TODO Mocked '.catch()' section ??????? 
     // TODO Mocked '.catch()' section
     .catch((err) => {
       const user = storage.getItem('USER');

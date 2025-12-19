@@ -19,6 +19,15 @@ const getClasses = createUseStyles((theme) => ({
     flexDirection: 'column',
     maxWidth: theme.pageContainer.content.width,
     width: '100%',
+    margin: '0 auto',
+    boxSizing: 'border-box',
+    minHeight: '100%',
+  },
+  contentContainer: {
+    width: '100%',
+    padding: `0 ${theme.spacing(2)}px`,
+    boxSizing: 'border-box',
+    minHeight: '100%',
   },
   contentContainer: {
     display: 'flex',
@@ -34,6 +43,7 @@ const getClasses = createUseStyles((theme) => ({
     padding: `${theme.spacing(2)}px`,
   },
   sideBarStub: {
+    background: theme.sideBar.background,
     minWidth: `${theme.sideBar.width}px`,
     width: '20%',
   },

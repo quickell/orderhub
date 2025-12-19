@@ -7,12 +7,14 @@ const useTheme = () => {
   const {
     changeTheme,
     theme,
+    themeName,
   } = useContext(ThemeContext);
 
   return useMemo(() => ({
     changeTheme,
     theme,
-  }), [theme, changeTheme]);
+    themeName,
+  }), [theme, changeTheme, themeName]);
 };
 
 export default useTheme;

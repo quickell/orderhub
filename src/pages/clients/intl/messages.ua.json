@@ -1,0 +1,26 @@
+{
+  "page.clients": "Клієнти",
+  "clients.list.title": "Список клієнтів",
+  "clients.list.empty": "Клієнтів не знайдено",
+  "clients.list.empty.description": "Немає клієнтів для відображення. Створіть першого клієнта за допомогою кнопки вище.",
+  "clients.add": "Додати клієнта",
+  "clients.table.id": "ID",
+  "clients.table.name": "Ім'я",
+  "clients.detail.title": "Деталі клієнта",
+  "clients.detail.id": "ID клієнта",
+  "clients.detail.name": "Ім'я клієнта",
+  "clients.detail.save": "Зберегти",
+  "clients.detail.cancel": "Скасувати",
+  "clients.detail.create": "Створити",
+  "clients.detail.back": "Назад",
+  "clients.delete.success": "Клієнта успішно видалено",
+  "clients.create.success": "Клієнта успішно створено",
+  "clients.update.success": "Клієнта успішно оновлено",
+  "clients.filter": "Фільтр",
+  "clients.filter.name": "Ім'я",
+  "clients.filter.clear": "Очистити",
+  "clients.filter.apply": "Застосувати",
+  "clients.list.error": "Помилка завантаження клієнтів",
+  "clients.list.retry": "Повторити"
+}
+

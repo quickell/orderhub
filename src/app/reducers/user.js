@@ -52,10 +52,9 @@ export default function Reducer(state = initialState, action) {
       };
     }
 
-    case RECEIVE_USER:
-    case SUCCESS_SIGN_IN: {
+  case RECEIVE_USER:
+  case SUCCESS_SIGN_IN: {
       const user = action.payload;
-
       return {
         ...state,
         authorities: user.authorities || initialState.authorities,
@@ -88,9 +87,8 @@ export default function Reducer(state = initialState, action) {
         errors: initialState.errors,
         isFailedSignIn: false,
         isFetchingSignIn: true,
-      }
+      };
     }
-
     case REQUEST_USER: {
       return {
         ...state,
@@ -98,6 +96,7 @@ export default function Reducer(state = initialState, action) {
       };
     }
 
+    
     case REQUEST_SIGN_UP: {
       return {
         ...state,

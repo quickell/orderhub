@@ -21,6 +21,9 @@
   },
   "scripts": {
     "start": "set PORT=3050 && react-scripts start",
+    "start:frontend": "set PORT=3050 && react-scripts start",
+    "start:backend": "start-backend.bat",
+    "dev": "start-dev.bat",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"

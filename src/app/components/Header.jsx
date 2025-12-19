@@ -6,28 +6,29 @@ import Button from 'components/Button';
 import Hover from 'components/Hover';
 import IconButton from 'components/IconButton';
 import IconGlobus from 'components/icons/Globus';
+import IconSun from 'components/icons/Sun';
+import IconMoon from 'components/icons/Moon';
 import Link from 'components/Link';
 import Logo from 'components/Logo';
-import Menu from 'components/Menu';
-import MenuItem from 'components/MenuItem';
 import Typography from 'components/Typography';
-import useChangePage from 'misc/hooks/useChangePage';
 import useCurrentPage from 'misc/hooks/useCurrentPage';
 import useIsMobile from 'misc/hooks/useIsMobile';
 import useLocationSearch from 'misc/hooks/useLocationSearch';
 import useTheme from 'misc/hooks/useTheme';
-
+import { themeNames } from 'misc/providers/ThemeProvider/ThemeProvider';
 import * as pages from 'constants/pages';
-import languages from 'misc/constants/languages';
 import pagesURLs from 'constants/pagesURLs';
-
 import LeftNavBar from './LeftNavBar';
+import { interfaceLagsTranslateShort, interfaceLagsTranslate, rightPanelItemTypes } from './HeaderConstants';
+import { LanguageMenu, UserMenu } from './HeaderMenus';
+// i hate imports now
+
 
 const getClasses = createUseStyles((theme) => ({
   container: {
     color: theme.header.color.text.primary,
     background: theme.header.color.background,
-    boxShadow: '0px 0px 6px 0px',
+    boxShadow: '0px 2px 4px rgba(0, 0, 0, 0.1)',
     display: 'flex',
     height: `${theme.header.height}px`,
     zIndex: 1300,
@@ -62,34 +63,11 @@ const getClasses = createUseStyles((theme) => ({
   },
 }));
 
-const interfaceLagsTranslate = {
-  [languages.en]: 'English',
-  [languages.ua]: 'Українська',
-};
-
-const interfaceLagsTranslateShort = {
-  [languages.en]: 'Eng',
-  [languages.ua]: 'Укр',
-};
-
-const orderedInterfaceLangs = [
-  languages.ua,
-  languages.en,
-];
-
-const rightPanelItemTypes = {
-  LANGUAGE: 'language',
-  LOGIN: 'login',
-  SEPARATOR: 'separator',
-  USER_NAME: 'userName',
-};
-
 function Header({
   onLogout,
 }) {
-  const { theme } = useTheme();
+  const { theme, themeName, changeTheme } = useTheme();
   const { formatMessage } = useIntl();
-  const changePage = useChangePage();
   const classes = getClasses({ theme });
   const currentPage = useCurrentPage();
   const isMobile = useIsMobile();
@@ -125,6 +103,11 @@ function Header({
     }, []);
   }, [user, currentPage]);
 
+  const toggleTheme = () => {
+    const newTheme = themeName === themeNames.dark ? themeNames.default : themeNames.dark;
+    changeTheme(newTheme);
+  };
+
   return (
     <div className={classes.container}>
       <div className={classes.content}>
@@ -146,8 +129,8 @@ function Header({
           </Link>
         </div>
         <div className={classes.toolBarContainerRight}>
-          {actualOrderedRightPanelItemTypes.map((itemType) => (
-            <>
+          {actualOrderedRightPanelItemTypes.map((itemType, index) => (
+            <React.Fragment key={index}>
               {itemType === rightPanelItemTypes.USER_NAME && (
                 <div ref={userMenuRef}>
                   <Hover
@@ -163,6 +146,9 @@ function Header({
                         className={isMobile ? classes.userNameMobile : ''}
                       >
                         <Typography
+                          style={{
+                            color: theme.header.color.text.primary,
+                          }}
                           color="paper"
                           noWrap
                           variant="subtitle"
@@ -206,6 +192,10 @@ function Header({
                 <>
                   <div className={classes.selectedLang}>
                     <Typography
+                      style={{
+                        color: theme.header.color.text.primary,
+                        fontWeight: 500,
+                      }}
                       color="paper"
                       noWrap
                     >
@@ -229,10 +219,30 @@ function Header({
                       />
                     </IconButton>
                   </div>
+                  <IconButton
+                    colorVariant="header"
+                    onClick={toggleTheme}
+                    title={themeName === themeNames.dark ? 'Switch to light theme' : 'Switch to dark theme'}
+                  >
+                    {themeName === themeNames.dark ? (
+                      <IconSun
+                        color="header"
+                        size={32}
+                      />
+                    ) : (
+                      <IconMoon
+                        color="header"
+                        size={32}
+                      />
+                    )}
+                  </IconButton>
                 </>
               )}
               {itemType === rightPanelItemTypes.SEPARATOR && (
                 <Typography
+                  style={{
+                    color: theme.header.color.text.primary,
+                  }}
                   color="paper"
                   variant="subtitle"
                 >
@@ -241,63 +251,26 @@ function Header({
                   </strong>
                 </Typography>
               )}
-            </>
+            </React.Fragment>
           ))}
         </div>
-        <Menu
+        <LanguageMenu
           anchorEl={langsMenuRef.current}
-          colorVariant="header"
           open={state.isLangsMenuOpened}
           onClose={() => setState({
             ...state,
             isLangsMenuOpened: false,
           })}
-        >
-          {orderedInterfaceLangs.map(lang => (
-            <MenuItem
-              onClick={() => {
-                changePage({
-                  locationSearch: {
-                    ...locationSearch,
-                    lang,
-                  },
-                  replace: true,
-                });
-                setState({
-                  ...state,
-                  isLangsMenuOpened: false,
-                });
-              }}
-              selected={locationSearch.lang === lang}
-            >
-              <Typography>
-                {interfaceLagsTranslate[lang]}
-              </Typography>
-            </MenuItem>
-          ))}
-        </Menu>
-        <Menu
+        />
+        <UserMenu
           anchorEl={userMenuRef.current}
           open={state.isUserMenuOpened}
           onClose={() => setState({
             ...state,
             isUserMenuOpened: false,
           })}
-        >
-          <MenuItem
-            onClick={() => {
-              setState({
-                ...state,
-                isUserMenuOpened: false,
-              });
-              onLogout();
-            }}
-          >
-            <Typography>
-              {formatMessage({ id: 'signOut' })}
-            </Typography>
-          </MenuItem>
-        </Menu>
+          onLogout={onLogout}
+        />
       </div>
     </div>
   );

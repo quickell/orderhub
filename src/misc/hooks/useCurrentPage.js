@@ -8,6 +8,7 @@ const useCurrentPage = () => {
     pathname,
   } = useLocation();
 
+return pathname
   return pathname
     .substring(pathname.indexOf(config.UI_URL_PREFIX || '')
       + (config.UI_URL_PREFIX?.length || 0) + 1)

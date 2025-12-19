@@ -31,11 +31,17 @@ function MenuItem({
       selected={selected}
       sx={{
         '&.MuiMenuItem-root': {
+          borderRadius: '8px',
+          margin: '2px 4px',
+          padding: '10px 16px',
+          transition: 'all 0.2s ease-out',
           '&:hover': {
             backgroundColor: theme.menuItem.color[colorVariant].backgroundHovered,
+            transform: 'translateX(2px)',
           },
           '&.Mui-selected': {
             backgroundColor: theme.menuItem.color[colorVariant].backgroundSelected,
+            fontWeight: 500,
           },
         },
       }}

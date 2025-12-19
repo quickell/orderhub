@@ -35,6 +35,7 @@ const Typography = ({
   children,
   color = colors.primary,
   noWrap = false,
+  style,
   variant = variants.default,
   wordBreak = 'normal',
 }) => {
@@ -49,9 +50,10 @@ const Typography = ({
         caretColor: '#FFFFFF',
         color: color === 'inherit'
           ? 'inherit'
-          : theme.typography.color[color] || color,
+          : (theme.typography.color[color] || color),
         wordBreak,
       }}
+      style={style}
     >
       {children}
     </TypographyMUI>

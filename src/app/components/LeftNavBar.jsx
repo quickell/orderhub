@@ -5,6 +5,8 @@ import * as pages from 'constants/pages';
 import IconButton from 'components/IconButton/IconButton';
 import IconLockOpen from 'components/icons/LockOpen';
 import IconMenu from 'components/icons/Menu';
+import IconOrders from 'components/icons/Orders';
+import IconClients from 'components/icons/Clients';
 import Link from 'components/Link';
 import MenuItem from 'components/MenuItem';
 import pagesURLs from 'constants/pagesURLs';
@@ -21,6 +23,18 @@ const getClasses = createUseStyles((theme) => ({
 }));
 
 const menuItems = [
+  {
+    icon: <IconOrders />,
+    link: `${pagesURLs[pages.ordersList]}`,
+    neededAuthorities: null,
+    titleIntlId: `page.${pages.ordersList}`,
+  },
+  {
+    icon: <IconClients />,
+    link: `${pagesURLs[pages.clientsList]}`,
+    neededAuthorities: null,
+    titleIntlId: `page.${pages.clientsList}`,
+  },
   {
     icon: <IconLockOpen />,
     link: `${pagesURLs[pages.secretPage]}`,
@@ -43,8 +57,13 @@ function LeftNavBar() {
     isNavMenuOpened: false,
   });
 
+  const toggleMenu = () => setState({
+    ...state,
+    isNavMenuOpened: !state.isNavMenuOpened,
+  });
+
   const filteredItems = useMemo(
-    () => menuItems.filter(item => accessValidate(item.neededAuthorities)),
+    () => menuItems.filter(item => !item.neededAuthorities || accessValidate(item.neededAuthorities)),
     [accessValidate],
   );
 
@@ -56,10 +75,7 @@ function LeftNavBar() {
     <>
       <IconButton
         colorVariant="header"
-        onClick={() => setState({
-          ...state,
-          isNavMenuOpened: true,
-        })}
+        onClick={toggleMenu}
       >
         <IconMenu
           color="header"
@@ -72,8 +88,9 @@ function LeftNavBar() {
         onClose={onClose}
       >
         <div className={classes.menuHeaderSpace} />
-        {filteredItems.map(menuItem => (
+        {filteredItems.map((menuItem, index) => (
           <Link
+            key={index}
             onClick={onClose}
             to={{
               pathname: menuItem.link,

@@ -1,5 +1,4 @@
 import { createUseStyles } from 'react-jss';
-import React from 'react';
 import IconHome from '../icons/Home';
 import useTheme from 'misc/hooks/useTheme';
 
@@ -11,9 +10,9 @@ const getClasses = createUseStyles(theme => ({
   },
   label: {
     color: `${theme.header.color.text.primary}`,
-    fontFamily: '"Noto Sans", "Helvetica", "Arial", sans-serif',
+    fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
     fontSize: 20,
-    fontWeight: 400,
+    fontWeight: 600,
     lineHeight: 1.5,
   },
   labelCompactContainer: {
@@ -22,12 +21,13 @@ const getClasses = createUseStyles(theme => ({
   },
   labelCompactMain: {
     color: `${theme.header.color.text.primary}`,
-    fontFamily: '"Noto Sans", "Helvetica", "Arial", sans-serif',
+    fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
     fontSize: 16,
+    fontWeight: 600,
   },
   labelCompactSub: {
     color: `${theme.header.color.text.primary}`,
-    fontFamily: '"Noto Sans", "Helvetica", "Arial", sans-serif',
+    fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
     fontSize: 12,
   },
 }));
@@ -45,7 +45,7 @@ function Logo({
       {!compact && (
         <div className={classes.label}>
           <strong>
-            UI app. Base
+            OrderHub
           </strong>
         </div>
       )}
@@ -53,7 +53,7 @@ function Logo({
         <div className={classes.labelCompactContainer}>
           <div className={classes.labelCompactMain}>
             <strong>
-              The Game
+              OrderHub
             </strong>
           </div>
           <div className={classes.labelCompactSub}>

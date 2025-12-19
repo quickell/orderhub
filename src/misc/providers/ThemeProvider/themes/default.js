@@ -1,55 +1,63 @@
 const commonColors = {
   text: {
-    primary: '#027f0b',
-    primaryContrast: '#fffefa',
-    primaryHeader: '#16bb00',
-    secondary: '#60a374',
-    secondaryHeader: '#00ff1a',
-    tertiary: '#20bf49',
-    tertiaryHeader: '#14c900',
-    error: '#D3000C',
-    info: '#1C7FDB',
-    success: '#007504',
-    warning: '#E9A631',
+    primary: '#0f172a',
+    primaryContrast: '#ffffff',
+    primaryHeader: '#ffffff',
+    secondary: '#475569',
+    secondaryHeader: '#64748b',
+    tertiary: '#2563eb',
+    tertiaryHeader: '#3b82f6',
+    error: '#dc2626',
+    info: '#2563eb',
+    success: '#16a34a',
+    warning: '#d97706',
   },
   background: {
-    primary: '#2d2d2b',
-    primaryHeader: '#161616',
-    secondary: '#e6e6e6',
-    secondaryHeader: '#ddc8a7',
-    tertiary: '#ddc8a7',
-    tertiaryHeader: '#ddc8a7',
-    edit: '#EBF1F6',
-    error: '#F6CCCE',
-    info: '#D9E5EE',
-    success: '#D0E4D6',
-    warning: '#FAEDD5',
+    primary: '#f1f5f9',
+    primaryHeader: '#0f172a',
+    secondary: '#ffffff',
+    secondaryHeader: '#1e293b',
+    tertiary: '#e2e8f0',
+    tertiaryHeader: '#f1f5f9',
+    edit: '#eff6ff',
+    error: 'rgba(239, 68, 68, 0.08)',
+    info: '#eff6ff',
+    success: '#f0fdf4',
+    warning: '#fffbeb',
   },
 };
 const theme = {
   button: {
+    borderRadius: '10px',
     color: {
       header: {
         background: commonColors.background.primaryHeader,
-        backgroundDisabled: 'rgba(255, 255, 255, 0.1)',
-        backgroundHovered: 'rgba(255, 255, 255, 0.1)',
-        text: commonColors.text.primaryHeader,
+        backgroundDisabled: 'rgba(255, 255, 255, 0.08)',
+        backgroundHovered: 'rgba(255, 255, 255, 0.12)',
+        text: '#ffffff',
       },
       primary: {
-        background: '#51b051',
-        backgroundDisabled: '#51b051',
-        backgroundHovered: '#60bb60',
+        background: '#3b82f6',
+        backgroundDisabled: '#cbd5e1',
+        backgroundHovered: '#2563eb',
         text: commonColors.text.primaryContrast,
       },
       secondary: {
-        background: 'none',
-        backgroundDisabled: 'rgba(255, 255, 255, 0.1)',
-        backgroundHovered: 'rgba(0, 0, 0, 0.05)',
+        background: 'transparent',
+        backgroundDisabled: 'rgba(0, 0, 0, 0.04)',
+        backgroundHovered: 'rgba(59, 130, 246, 0.08)',
         text: commonColors.text.primary,
+        border: '1px solid rgba(148, 163, 184, 0.3)',
+        borderColor: 'rgba(148, 163, 184, 0.3)',
       },
+    },
+    shadow: {
+      primary: '0 4px 16px rgba(59, 130, 246, 0.2), 0 0 0 1px rgba(59, 130, 246, 0.08)',
+      primaryHover: '0 4px 16px rgba(59, 130, 246, 0.18), 0 0 0 1px rgba(59, 130, 246, 0.1)',
     },
   },
   card: {
+    borderRadius: '16px',
     color: {
       background: {
         edit: commonColors.background.edit,
@@ -59,6 +67,11 @@ const theme = {
         success: commonColors.background.success,
         warning: commonColors.background.warning,
       },
+      border: 'rgba(148, 163, 184, 0.2)',
+    },
+    shadow: {
+      default: '0 4px 20px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(148, 163, 184, 0.1)',
+      hover: '0 8px 32px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(148, 163, 184, 0.15)',
     },
   },
   circularProgress: {
@@ -76,10 +89,10 @@ const theme = {
     height: 48,
   },
   hover: {
-    background: 'rgba(0, 0, 0, 0.05)',
-    backgroundLight: 'rgba(255, 255, 255, 0.15)',
+    background: 'rgba(37, 99, 235, 0.05)',
+    backgroundLight: 'rgba(37, 99, 235, 0.15)',
     selected: {
-      background: 'rgba(0, 0, 0, 0.10)',
+      background: 'rgba(37, 99, 235, 0.10)',
     },
   },
   icon: {
@@ -118,7 +131,7 @@ const theme = {
     }
   },
   link: {
-    color: '#1C7FDB',
+    color: '#2563eb',
   },
   loading: {
     background: '#FFFFFF',
@@ -136,35 +149,35 @@ const theme = {
   menuItem: {
     color: {
       header: {
-        backgroundHovered: 'rgba(0, 0, 0, 0.05)',
-        backgroundSelected: 'rgba(0, 0, 0, 0.1)',
+        backgroundHovered: 'rgba(37, 99, 235, 0.05)',
+        backgroundSelected: 'rgba(37, 99, 235, 0.1)',
       },
       primary: {
-        backgroundHovered: 'rgba(0, 0, 0, 0.05)',
-        backgroundSelected: 'rgba(0, 0, 0, 0.1)',
+        backgroundHovered: 'rgba(37, 99, 235, 0.05)',
+        backgroundSelected: 'rgba(37, 99, 235, 0.1)',
       },
     }
   },
   pageContainer: {
-    border: '#E6E6E6',
+    border: 'rgba(148, 163, 184, 0.2)',
     color: {
       background: commonColors.background.primary,
       text: {
-        primary: '',
-        secondary: '',
+        primary: '#0f172a',
+        secondary: '#475569',
       },
     },
     content: {
       color: {
         background: commonColors.background.secondary,
       },
-      width: 1024,
+      width: 1200,
     },
   },
   sideBar: {
-    background: '#F1F1F1',
-    border: '#E6E6E6',
-    width: 220,
+    background: '#ffffff',
+    border: 'rgba(148, 163, 184, 0.2)',
+    width: 240,
   },
   spacing: (x = 1) => x * 8,
   typography: {
@@ -179,32 +192,32 @@ const theme = {
     },
     variants: {
       caption: {
-        fontFamily: 'sans-serif',
+        fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
         fontSize: '12px',
         fontWeight: 400,
-        letterSpacing: '0.03333em',
-        lineHeight: 1.3,
+        letterSpacing: '0.01em',
+        lineHeight: 1.6,
       },
       default: {
-        fontFamily: 'sans-serif',
+        fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
         fontSize: '14px',
         fontWeight: 400,
-        letterSpacing: '0.03333em',
-        lineHeight: 1.3,
+        letterSpacing: '0.01em',
+        lineHeight: 1.6,
       },
       subtitle: {
-        fontFamily: 'sans-serif',
+        fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
         fontSize: '16px',
-        fontWeight: 400,
-        letterSpacing: '0.03333em',
-        lineHeight: 1.3,
+        fontWeight: 500,
+        letterSpacing: '0em',
+        lineHeight: 1.5,
       },
       title: {
-        fontFamily: 'sans-serif',
-        fontSize: '20px',
-        fontWeight: 400,
-        letterSpacing: '0.03333em',
-        lineHeight: 1.3,
+        fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        fontSize: '28px',
+        fontWeight: 700,
+        letterSpacing: '-0.02em',
+        lineHeight: 1.5,
       },
     },
   },

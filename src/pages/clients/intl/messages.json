@@ -1,0 +1,26 @@
+{
+  "page.clients": "Clients",
+  "clients.list.title": "Clients List",
+  "clients.list.empty": "No clients found",
+  "clients.list.empty.description": "There are no clients to display. Create your first client using the button above.",
+  "clients.add": "Add Client",
+  "clients.table.id": "ID",
+  "clients.table.name": "Name",
+  "clients.detail.title": "Client Details",
+  "clients.detail.id": "Client ID",
+  "clients.detail.name": "Client Name",
+  "clients.detail.save": "Save",
+  "clients.detail.cancel": "Cancel",
+  "clients.detail.create": "Create",
+  "clients.detail.back": "Back",
+  "clients.delete.success": "Client successfully deleted",
+  "clients.create.success": "Client successfully created",
+  "clients.update.success": "Client successfully updated",
+  "clients.filter": "Filter",
+  "clients.filter.name": "Name",
+  "clients.filter.clear": "Clear",
+  "clients.filter.apply": "Apply",
+  "clients.list.error": "Error loading clients",
+  "clients.list.retry": "Retry"
+}
+

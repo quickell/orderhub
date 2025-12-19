@@ -10,7 +10,8 @@ function AccessValidator({
   const validateAccess = useAccessValidate();
   const hasAccess = useMemo(
     () => validateAccess(neededAuthorities, mode),
-    [neededAuthorities, validateAccess]);
+    [neededAuthorities, validateAccess, mode]);
+  
   return (
     <>
       {hasAccess ? children : null}

@@ -1,4 +1,3 @@
-import React from 'react';
 import CardMUI from '@mui/material/Card';
 import useTheme from 'misc/hooks/useTheme';
 
@@ -22,15 +21,22 @@ function Card({
     <CardMUI
       sx={{
         background: customBackground || theme.card.color.background[variant],
-        borderRadius: '0px',
+        borderRadius: theme.card.borderRadius || '12px',
+        border: `1px solid ${theme.card.color.border || '#e8e8e8'}`,
+        boxShadow: theme.card.shadow?.default || '0 2px 8px rgba(0, 0, 0, 0.08)',
+        boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
-        gap: `${theme.spacing(2)}px`,
+        gap: '0',
         padding: disablePaddings
-          ? 'none'
-          : `${theme.spacing(2)}px 0px`,
+          ? '0'
+          : `${theme.spacing(2.5)}px`,
         transition: 'all 0.2s ease-out',
         width: '100%',
+        overflow: 'hidden',
+        '&:hover': {
+          boxShadow: theme.card.shadow?.hover || '0 4px 16px rgba(0, 0, 0, 0.12)',
+        },
       }}
     >
       {children}

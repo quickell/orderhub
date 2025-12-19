@@ -14,12 +14,15 @@ import AuthoritiesProvider from 'misc/providers/AuthoritiesProvider';
 import DefaultPage from 'pageProviders/Default';
 import Loading from 'components/Loading';
 import LoginPage from 'pageProviders/Login';
+import OrderDetailPage from 'pageProviders/OrderDetail';
+import OrdersListPage from 'pageProviders/OrdersList';
+import ClientDetailPage from 'pageProviders/ClientDetail';
+import ClientsListPage from 'pageProviders/ClientsList';
 import PageContainer from 'pageProviders/components/PageContainer';
 import pageURLs from 'constants/pagesURLs';
 import SecretPage from 'pageProviders/Secret';
 import ThemeProvider from 'misc/providers/ThemeProvider';
 import UserProvider from 'misc/providers/UserProvider';
-
 import actionsUser from '../actions/user';
 import Header from '../components/Header';
 import IntlProvider from '../components/IntlProvider';
@@ -46,11 +49,11 @@ function App() {
       onSignOut: () => dispatch(actionsUser.fetchSignOut()),
     });
     dispatch(actionsUser.fetchUser());
-    setState({
-      ...state,
+    setState(prevState => ({
+      ...prevState,
       componentDidMount: true,
-    });
-  }, []);
+    }));
+  }, [dispatch]);
 
   return (
     <UserProvider>
@@ -58,9 +61,6 @@ function App() {
         <ThemeProvider>
           <BrowserRouter>
             <SearchParamsConfigurator />
-            {/* This is needed to let first render passed for App's
-              * configuration process will be finished (e.g. locationQuery
-              * initializing) */}
             {state.componentDidMount && (
               <IntlProvider>
                 <Header onLogout={() => dispatch(actionsUser.fetchSignOut())} />
@@ -112,6 +112,22 @@ function App() {
                         />
                       )}
                       path={`${pageURLs[pages.login]}`}
+                    />
+                    <Route
+                      element={<OrdersListPage />}
+                      path={`${pageURLs[pages.ordersList]}`}
+                    />
+                    <Route
+                      element={<OrderDetailPage />}
+                      path={`${pageURLs[pages.orderDetail]}/:id`}
+                    />
+                    <Route
+                      element={<ClientsListPage />}
+                      path={`${pageURLs[pages.clientsList]}`}
+                    />
+                    <Route
+                      element={<ClientDetailPage />}
+                      path={`${pageURLs[pages.clientDetail]}/:id`}
                     />
                     <Route
                       element={(

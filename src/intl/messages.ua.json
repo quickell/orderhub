@@ -4,6 +4,15 @@
   "page.default": "Головна",
   "page.login": "Логiн",
   "page.secret": "Секретна Сторiнка",
+  "page.orders": "Замовлення",
+  "page.ordersList": "Замовлення",
+  "page.clients": "Клієнти",
+  "page.clientsList": "Клієнти",
   "signIn": "Увiйти",
-  "signOut": "Вийти"
+  "signOut": "Вийти",
+  "title": "Ласкаво просимо до додатку",
+  "default.goToOrders": "Перейти до замовлень",
+  "btn.cancel": "Скасувати",
+  "page.default.title": "Ласкаво просимо",
+  "page.default.description": "Ласкаво просимо до додатку. Використовуйте меню або кнопку нижче для навігації."
 }

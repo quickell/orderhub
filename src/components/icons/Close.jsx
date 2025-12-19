@@ -1,6 +1,5 @@
 import React from 'react';
 import useTheme from 'misc/hooks/useTheme';
-
 import SvgIcon from '../SvgIcon';
 
 /* eslint-disable max-len */

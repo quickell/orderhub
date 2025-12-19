@@ -13,6 +13,8 @@ const setItem = (key, value) => {
 export const keys = {
   TOKEN: 'TOKEN',
   TOKEN_EXPIRATION: 'TOKEN_EXP',
+  LANGUAGE: 'LANGUAGE',
+  THEME: 'THEME',
 };
 
 const forExport = {

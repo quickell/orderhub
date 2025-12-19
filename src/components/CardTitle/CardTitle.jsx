@@ -8,6 +8,12 @@ const getClasses = createUseStyles(theme => ({
     display: 'flex',
     gap: `${theme.spacing(2)}px`,
     justifyContent: 'space-between',
+    padding: `${theme.spacing(2.5)}px ${theme.spacing(3)}px`,
+    borderBottom: `1px solid ${theme.card.color.border}`,
+    background: `linear-gradient(180deg, ${theme.card.color.background.paper} 0%, ${theme.colors.background.secondary} 100%)`,
+    minHeight: '56px',
+    boxSizing: 'border-box',
+    width: '100%',
     padding: `0px ${theme.spacing(2)}px`,
   },
 }));

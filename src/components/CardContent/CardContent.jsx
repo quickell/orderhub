@@ -8,6 +8,11 @@ const getClasses = createUseStyles(theme => ({
     display: 'flex',
     flexDirection: 'column',
     overflowX: 'auto',
+    boxSizing: 'border-box',
+  },
+  padding: {
+    padding: `${theme.spacing(3)}px ${theme.spacing(3)}px`,
+    boxSizing: 'border-box',
   },
   padding: {
     padding: `${theme.spacing(0)}px ${theme.spacing(2)}px`,

@@ -4,6 +4,15 @@
   "page.default": "Home",
   "page.login": "Login",
   "page.secret": "Secret Page",
+  "page.orders": "Orders",
+  "page.ordersList": "Orders",
+  "page.clients": "Clients",
+  "page.clientsList": "Clients",
   "signIn": "Sign In",
-  "signOut": "Sign Out"
+  "signOut": "Sign Out",
+  "title": "Welcome to the application",
+  "default.goToOrders": "Go to Orders",
+  "btn.cancel": "Cancel",
+  "page.default.title": "Welcome",
+  "page.default.description": "Welcome to the application. Use the menu or button below to navigate."
 }

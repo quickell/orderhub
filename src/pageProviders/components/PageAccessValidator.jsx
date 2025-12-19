@@ -31,7 +31,7 @@ function PageAccessValidator({
     () => validateAccess(neededAuthorities, mode),
     [neededAuthorities, validateAccess]
   );
-
+// need to fix this нескінченна загрузка
   useEffect(() => {
     if (!isFetchingUser && !isFetchingSignIn) {
       if (!isAuthorized) {
